@@ -1,0 +1,21 @@
+import React from "react";
+import ProductItem from "./ProductItem";
+
+function ProductList({ products, isMobile }) {
+  if (products.length === 0)
+    return (
+      <p style={{ textAlign: "center", color: "#aaa", fontSize: "16px", padding: "40px 0" }}>
+        No products found...
+      </p>
+    );
+
+  return (
+    <div>
+      {products.map((product) => (
+        <ProductItem key={product.id} product={product} isMobile={isMobile} />
+      ))}
+    </div>
+  );
+}
+
+export default ProductList;
